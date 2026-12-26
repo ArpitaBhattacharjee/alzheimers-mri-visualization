@@ -83,7 +83,8 @@ clean_all.csv       416 subjects after cleaning
 clean_scored.csv    235 subjects with a dementia rating
 data/oasis.xlsx     OASIS-1 cross-sectional clinical table
 figures/            Figures as saved by the notebook
-report/             The full write-up (PDF)
+report/             The full write-up — compiled PDF and the LaTeX source
+DATA.md             Where to download the MRI discs, and how to set them up
 ```
 
 ## Running it
@@ -95,7 +96,7 @@ jupyter lab analysis.ipynb
 
 Run all cells top to bottom. The clinical table is included, so the age, MMSE, distribution, correlation and demographic figures reproduce from this repository alone.
 
-The tissue-composition and MRI-slice figures read image volumes from OASIS-1 discs 1–5 (~20 GB, not included). To reproduce those two, download the discs from the [OASIS-1 page](https://sites.wustl.edu/oasisbrains/home/oasis-1/) and extract them into `data/` so the paths read `data/disc1/OAS1_0001_MR1/...`.
+The tissue-composition and MRI-slice figures read image volumes from OASIS-1 discs 1–5 (~20 GB, not included). See **[DATA.md](DATA.md)** for the direct download links and a one-command setup.
 
 ## Data
 
