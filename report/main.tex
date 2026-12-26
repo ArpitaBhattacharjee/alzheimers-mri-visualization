@@ -1,0 +1,304 @@
+\documentclass[12pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small}
+
+\title{Visualizing Alzheimer's Disease:\\From Clinical Scores to Brain MRI}
+\author{%
+  Arpita Bhattacharjee (202681166)\\
+  Anitha Megalraj (202680119)\\[0.5em]
+  Group 17 --- COMP 6934 Introduction to Data Visualization\\
+  Memorial University of Newfoundland
+}
+\date{December 2026}
+
+\begin{document}
+
+% ---------- TITLE PAGE (not counted in the 8-page limit) ----------
+\maketitle
+\thispagestyle{empty}
+\newpage
+\setcounter{page}{1}
+
+% ---------- 1. INTRODUCTION ----------
+\section{Introduction}
+
+This project uses the Open Access Series of Imaging Studies (OASIS-1)
+cross-sectional data release described by Marcus et al.\ (2007). The
+dataset contains clinical and demographic information for 416 adults aged
+18--96, together with structural MRI-derived measures. Alzheimer's disease is the most common cause of dementia and affects tens
+of millions of people worldwide, and structural MRI is central to detecting
+it early; this makes OASIS both a widely used benchmark in medical image
+analysis and an accessible way to see what that detection rests on. One hundred of the
+participants are aged over 60 and have very mild to moderate Alzheimer's
+disease. For each participant, the available variables include age, sex,
+education code, socioeconomic-status code, MMSE, Clinical Dementia Rating
+(CDR), estimated total intracranial volume (eTIV), normalized whole-brain
+volume (nWBV), and atlas scaling factor (ASF).
+
+The project visualizes how cognitive and brain-volume measures relate to
+age and dementia severity, and whether sex or socioeconomic variables show
+patterns in nWBV. These data provide a useful public example of how clinical
+scores and MRI-derived measurements can describe Alzheimer's disease,
+although the observations are descriptive and do not establish causation.
+
+\section{Questions}
+
+This report investigates the following questions:
+
+\begin{enumerate}
+  \item How does brain volume change with age, and is it lower in people with dementia of the same age?
+  \item How well do memory test scores (MMSE) agree with clinical dementia ratings (CDR)?
+  \item How do grey matter, white matter and CSF fractions differ across dementia stages?
+  \item Where in the brain are the differences between healthy subjects and those with dementia most visible?
+  \item Are there differences linked to sex, education or socioeconomic status?
+\end{enumerate}
+
+% ---------- 2. DATA AND METHOD ----------
+\section{Data and Preparation}
+
+The OASIS-1 release contains 436 scan sessions. Twenty of these are repeat
+scans of subjects imaged a second time within 90 days, identified by a
+non-empty \texttt{Delay} field; these were removed, leaving 416 unique
+subjects aged 18 to 96. A clinical dementia rating is available for 235 of
+them, and all group comparisons use this subset. Only two subjects were
+rated Moderate (CDR 2), too few to summarise reliably, so they were merged
+with the Mild group. The three groups used throughout are Nondemented
+(135), Very mild (70) and Mild/Moderate (30). Brain volume measures
+(eTIV, nWBV, ASF) are supplied with the dataset and were not recomputed.
+% ---------- 3. RESULTS ----------
+\section{Results}
+
+\subsection{Brain volume across age and dementia stage}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/fig1_age_vs_brain_volume.png}
+    \caption{Brain volume declines with age in all three groups at a similar
+  rate, about 0.025 per decade in the healthy and very mild groups. At any
+  given age the dementia groups have less brain volume, so
+  \textbf{dementia appears as a downward shift rather than a steeper
+  decline}. The Mild/Moderate line is fitted to only 30 subjects and should
+  not be read beyond about age 85.}
+  \label{fig:age-volume}
+\end{figure}
+
+Figure~\ref{fig:age-volume} plots normalized whole-brain volume against age
+for the 235 rated subjects. Volume declines with age in every group. The
+fitted slopes for the Nondemented and Very mild groups are close to one
+another, about 0.025 per decade, so dementia does not appear here as a
+faster rate of loss. What separates the groups is their level: at a given
+age the dementia groups sit below the healthy group. Comparing age bands
+directly, mean volume at ages 65--74 is 0.768 for Nondemented, 0.742 for
+Very mild and 0.699 for Mild/Moderate, and the same ordering holds at
+75--84.
+
+Two cautions apply. The fitted lines converge above age 88, but this
+reflects the small number of older Mild/Moderate subjects rather than a real
+narrowing: the group means remain separated in every age band. The groups
+also overlap substantially, so the figure describes an association across
+the sample and cannot be used to classify an individual.
+
+\subsection{Memory scores and dementia ratings}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/fig3_mmse_by_group.png}
+  \caption{\textbf{MMSE separates the three groups more sharply than brain
+  volume does.} Mean MMSE falls from 29.10 to 25.64 to 21.23 across
+  Nondemented, Very mild and Mild/Moderate, while mean nWBV falls from
+  0.769 to 0.729 to 0.705. The boxes show quartiles and the points show
+  every subject, so the overlap between groups stays visible rather than
+  being hidden by a summary.}
+  \label{fig:mmse}
+\end{figure}
+
+The 235 baseline participants with MMSE and CDR results show a strong
+agreement between the two clinical measures. Mean MMSE decreases from
+29.10 for Nondemented participants (n=135) to 25.64 for Very mild
+participants (n=70) and 21.23 for the combined Mild/Moderate group (n=30).
+The Pearson correlation between MMSE and numeric CDR is about $-0.75$,
+indicating that higher dementia ratings are associated with lower cognitive
+scores. Mean nWBV follows a corresponding decline across the three groups:
+0.769, 0.729, and 0.705.
+
+\subsection{Age distribution of the sample}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/fig4_age_histogram.png}
+  \caption{The sample is strongly bimodal: a cluster of young adults near
+  20 and an older cluster near 75, with few participants between.
+  \textbf{Because dementia ratings exist only for the older cluster and
+  brain volume falls steeply with age, group comparisons must hold age
+  constant} --- which is why Figure~\ref{fig:age-volume} plots volume
+  against age rather than comparing group averages directly.}
+  \label{fig:age}
+\end{figure}
+
+The baseline sample has a broad age range of 18--96 years, with mean age
+52.7 years and standard deviation 25.1 years. The distribution is not
+restricted to older adults: it includes young and middle-aged participants
+as well as older adults. This context is important because age is strongly
+related to nWBV and may contribute to differences across clinical groups.
+
+\subsection{Relationships between the measures}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/fig5_correlation_heatmap.png}
+  \caption{\textbf{Age is the strongest single correlate of brain volume
+  ($-0.72$), stronger than dementia rating ($-0.50$)}, which is why age is
+  controlled throughout this report. MMSE and CDR agree closely ($-0.75$).
+  The $-0.99$ between eTIV and ASF is arithmetic rather than a finding,
+  since ASF is derived from eTIV.}
+  \label{fig:corr}
+\end{figure}
+
+The heat map shows the strongest negative associations for age with nWBV
+(about $-0.72$) and CDR with MMSE (about $-0.75$). CDR is also negatively
+associated with nWBV (about $-0.50$), while MMSE is positively associated
+with nWBV (about $0.47$). Education and SES have weaker exploratory
+associations with the clinical measures in this sample. These are
+pairwise, unadjusted correlations and should not be interpreted as
+causal effects.
+
+\subsection{Sex, education and socioeconomic status}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig6_sex_education_ses.png}
+  \caption{Mean nWBV with standard-error bars by sex, education code and
+  socioeconomic-status code, within each clinical group.
+  \textbf{The clinical group separates the means consistently, while sex,
+  education and SES do not.} Points with error bars are used rather than
+  bars because a bar invites the reader to treat values inside it as more
+  likely, and bars would require a zero baseline that would compress these
+  differences to invisibility. Several category-by-group cells hold very
+  few subjects, so the comparison is exploratory.}
+  \label{fig:demo}
+\end{figure}
+
+The group means do not show a simple, consistent nWBV difference by sex, education code, or SES code across all clinical groups. Several category-by-group
+cells contain few observations, and SES is missing for some participants,
+so apparent differences may reflect sampling variation. The plot should
+therefore be treated as exploratory; it does not demonstrate that sex,
+education, or socioeconomic status causes differences in brain volume.
+
+\subsection{Tissue composition across dementia stages}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/fig7_tissue_fractions.png}
+  \caption{\textbf{Grey matter is replaced almost exactly by fluid as
+  dementia advances.} Grey matter falls from 0.458 to 0.405 of brain tissue
+  and white matter from 0.315 to 0.291, while CSF rises from 0.227 to
+  0.304 --- the 0.077 lost is matched by the 0.077 gained. Fractions were
+  computed by counting voxels in the FSL segmentation supplied with OASIS,
+  for the 94 subjects across discs 1--5 who have a dementia rating.}
+  \label{fig:tissue}
+\end{figure}
+
+Figure~\ref{fig:tissue} breaks brain tissue into its three components for
+the 94 subjects who have both a segmentation and a dementia rating. Grey
+matter falls steadily across the three groups, from 0.458 to 0.405 of total
+tissue, and white matter falls more modestly, from 0.315 to 0.291. The
+cerebrospinal fluid fraction rises from 0.227 to 0.304, an increase of
+0.077 that matches the combined 0.077 lost from the two tissue types.
+
+This decomposition explains the whole-brain measure used in
+Figure~\ref{fig:age-volume}. A lower normalized brain volume is not uniform
+shrinkage of every tissue type; it is mainly grey matter being replaced by
+fluid, which is the pattern expected in Alzheimer's disease. The subset used
+here covers discs 1 to 5 of the OASIS release rather than all subjects, so
+the fractions are estimates from a sample of 94 rather than the full 235.
+
+\subsection{What the difference looks like in the scans}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/fig2_mri_slices.png}
+  \caption{Matched brain scans of two women of similar age (80 and 84),
+  same slice of the same atlas space at the same intensity scale.
+  \textbf{The dementia brain has visibly wider ventricles and thinner
+  surrounding tissue.} Two subjects cannot establish a group difference;
+  Figures~\ref{fig:age-volume} and~\ref{fig:tissue} carry the statistical
+  support, while this figure shows what a volume difference of 0.735
+  against 0.695 looks like.}
+  \label{fig:mri}
+\end{figure}
+
+Figure~\ref{fig:mri} shows the same atlas slice from two women of similar
+age, one rated Nondemented and one rated Mild, displayed at an identical
+intensity scale so that brightness differences cannot be mistaken for
+anatomy. The ventricles, the dark spaces at the centre of each image, are
+visibly wider in the dementia scan, and the surrounding tissue is
+correspondingly thinner.
+
+This is the same change that Figure~\ref{fig:tissue} reports numerically:
+fluid occupying space that tissue previously filled. The figure is included
+for interpretation rather than evidence. Two subjects cannot establish a
+group difference, and the pair was selected to be close in age and matched
+in sex precisely so that the visible difference would not be attributable to
+those factors. The statistical support comes from
+Figures~\ref{fig:age-volume} and~\ref{fig:tissue}.
+% ---------- 4. CONCLUSIONS ----------
+\clearpage
+\section{Conclusions}
+
+\begin{enumerate}
+  \item Brain volume declines with age in all three groups at a similar rate,
+  about 0.025 per decade in the Nondemented and Very mild groups. Dementia
+  shows as a downward shift rather than a faster decline: mean volume at ages
+  65--74 is 0.768, 0.742 and 0.699 across the three groups. The groups
+  overlap, so this is an association across the sample, not a basis for
+  classifying an individual.
+    \item MMSE agrees closely with the clinical dementia rating. Mean MMSE
+  falls from 29.10 in the Nondemented group to 25.64 in Very mild and 21.23
+  in Mild/Moderate, and the correlation between MMSE and numeric CDR is
+  about $-0.75$ (Figure~\ref{fig:mmse}). Mean brain volume declines across
+  the same three groups, from 0.769 to 0.729 to 0.705.
+  \item Figure~\ref{fig:tissue} shows that grey matter and white matter
+  fractions both fall as dementia advances, from 0.458 to 0.405 and from
+  0.315 to 0.291 respectively, while CSF rises from 0.227 to 0.304. The
+  tissue lost is replaced almost exactly by fluid. This is based on the 94
+  rated subjects on discs 1--5 rather than all 235.
+  \item Figure~\ref{fig:mri} shows wider ventricles and less surrounding
+  tissue in the dementia scan than in the age-similar healthy scan. This
+  matched-slice comparison of two people is illustrative, not a population
+  estimate or regional statistical analysis.
+  \item Figure~\ref{fig:demo} generally shows lower mean nWBV for the
+  Mild/Moderate group than for the Nondemented group across sex, education,
+  and SES categories, while within-group demographic patterns are not
+  uniform. Sparse cells, particularly in SES category 5, and missing SES
+  values make these comparisons exploratory.
+\end{enumerate}
+
+% ---------- 5. REFERENCES ----------
+\section*{Attribution}
+
+The OASIS-1 dataset, its FSL tissue segmentations and the derived measures
+(eTIV, nWBV, ASF) are the work of Marcus et al.\ (2007); we used the
+supplied segmentations rather than computing our own. Within the group,
+Figures~\ref{fig:age-volume}, \ref{fig:tissue} and~\ref{fig:mri}, the data
+cleaning and the shared plotting style were produced by Arpita
+Bhattacharjee; Figures~\ref{fig:mmse}, \ref{fig:age}, \ref{fig:corr}
+and~\ref{fig:demo} by Anitha Megalraj. Plot construction follows the
+Matplotlib and Seaborn techniques taught in COMP 6934. Generative AI tools
+were used; all figures,
+numbers and interpretations were verified by the authors against the data.
+\begin{thebibliography}{9}
+
+\bibitem{oasis}
+Marcus, D.~S., Wang, T.~H., Parker, J., Csernansky, J.~G., Morris, J.~C.,
+and Buckner, R.~L. (2007).
+Open Access Series of Imaging Studies (OASIS): Cross-Sectional MRI Data in
+Young, Middle Aged, Nondemented, and Demented Older Adults.
+\textit{Journal of Cognitive Neuroscience}, 19(9), 1498--1507.
+
+\bibitem{oasisweb}
+OASIS Brains. \url{https://sites.wustl.edu/oasisbrains/home/oasis-1/}
+
+\end{thebibliography}
+
+\end{document}
